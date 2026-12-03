@@ -1,3 +1,4 @@
+
 import { useCallback, useState } from 'react';
 import { Maximize2 } from 'lucide-react';
 import GalleryLightbox from '@/components/GalleryLightbox';
@@ -38,9 +39,13 @@ export default function Work() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 gap-6 sm:mt-16">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-6">
           {WORK_ITEMS.map((item, index) => (
-            <Reveal key={item.src} delay={index * 150} className={index === 0 ? 'col-span-2' : ''}>
+            <Reveal
+              key={item.src}
+              delay={index * 150}
+              className={index === 0 ? 'col-span-2' : 'min-w-0'}
+            >
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
@@ -51,9 +56,9 @@ export default function Work() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className={index === 0 ? 'block h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]' : 'block aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]'}
+                  className="block aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                 />
-                <span className="absolute bottom-6 right-6 flex items-center gap-2 rounded-full border border-gold-300/70 bg-ink-900/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gold-200 opacity-0 backdrop-blur transition-all duration-500 group-hover:opacity-100 sm:bottom-8 sm:right-8">
+                <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full border border-gold-300/70 bg-ink-900/80 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gold-200 opacity-0 backdrop-blur transition-all duration-500 group-hover:opacity-100 sm:bottom-8 sm:right-8 sm:px-4">
                   <Maximize2 className="h-4 w-4" />
                   Ampliar
                 </span>
